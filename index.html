@@ -98,6 +98,20 @@
         let gastosTemporarios = [];
         let viagemEditandoId = null;
 
+   // 2. A forma CORRETA de carregar os dados (Exemplo)
+async function carregarDespesas() {
+  const { data, error } = await supabase
+    .from('despesas') // AQUI você diz o "caminho" (tabela)
+    .select('*');
+
+  if (error) {
+    console.error('Erro:', error.message);
+  } else {
+    console.log('Despesas carregadas:', data);
+    // Aqui você chama a função para mostrar na tela
+  }
+}     
+        
         // --- CARREGAR DADOS ---
         async function carregarHistorico() {
             const container = document.getElementById('historico-container');
